@@ -68,6 +68,56 @@
         <item>1000</item>
     </integer-array>
 
+    <!-- MemorizationTestPage -->
+    <string name="open_memorization_page">暗記テスト</string>
+    <string name="memo_mode">範囲</string>
+    <string name="memo_mode_enemy">敵陣のみ（ランダムに配置）</string>
+    <string name="memo_mode_own">自陣のみ（自分で配置）</string>
+    <string name="memo_mode_both">両方（自陣は自分で配置）</string>
+    <string name="memo_tray_hint">長押しでドラッグ、またはタップして空いた場所をタップ</string>
+    <string name="memo_status_placing">自陣に札を並べてください（残り%1$d枚）</string>
+    <string name="memo_status_recall">札を元の位置に戻してください（残り%1$d枚）</string>
+    <string name="memo_status_review">正解 %1$d / %2$d枚\n時間 %3$d分%4$02d秒</string>
+    <string name="memo_placement_done">配置完了</string>
+    <string name="memo_check">答え合わせ</string>
+    <string name="memo_unplaced_confirm">まだ置いていない札が%1$d枚あります（不正解になります）。答え合わせしますか？</string>
+    <string name="memo_show_answers">正解の配置を見る</string>
+    <string name="memo_show_mine">自分の配置を見る</string>
+    <!-- Keep these two arrays the same length and order -->
+    <string-array name="memo_time_labels">
+        <item>1分</item>
+        <item>2分</item>
+        <item>5分</item>
+        <item>10分</item>
+        <item>15分（試合と同じ）</item>
+    </string-array>
+    <integer-array name="memo_time_seconds">
+        <item>60</item>
+        <item>120</item>
+        <item>300</item>
+        <item>600</item>
+        <item>900</item>
+    </integer-array>
+
+    <!-- 寸止め再生 (SundomePage, and the timing editor on FudaDetailPage) -->
+    <string name="open_sundome_page">寸止め再生</string>
+    <string name="sundome_description">上の句を決まり字の音まで再生します。分かったら札をスワイプ。場に残った札で決まり字が変わります。</string>
+    <string name="sundome_set_unset">%1$d枚・寸止め未設定 %2$d枚</string>
+    <string name="sundome_set_timings">寸止め時間を設定（札一覧）</string>
+    <string name="sundome_hint">分かったらスワイプ</string>
+    <string name="sundome_unset_playing">寸止め未設定：上の句を最後まで再生</string>
+    <string name="sundome_reveal_sub">%1$d  %2$s</string>
+    <string name="sundome_editor_title">寸止め（決まり字まで再生する時間）</string>
+    <string name="sundome_editor_hint">「記録」で再生し、決まり字の音が終わった瞬間に「ここ」をタップ。±で0.02秒ずつ調整、▶で確認、時間の長押しで解除。</string>
+    <string name="sundome_when_alone">同じ音の札がない時</string>
+    <string name="sundome_when_rival">%1$s がある時</string>
+    <string name="sundome_unset">未設定</string>
+    <string name="sundome_record">記録</string>
+    <string name="sundome_record_now">ここ</string>
+    <string name="sundome_preview">▶</string>
+    <string name="sundome_minus">−</string>
+    <string name="sundome_plus">＋</string>
+
     <!-- ResultOverlay -->
     <string name="result_nagashi_count">流した札: %1$d枚</string>
     <string name="result_title">結果</string>

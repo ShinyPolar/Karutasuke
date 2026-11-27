@@ -19,6 +19,7 @@ public final class AssetReadingPlayer implements ReadingPlayer {
     private final Handler mainHandler = new Handler(Looper.getMainLooper());
     private MediaPlayer player;
     private Runnable pendingDone;   // the onDone of the clip currently playing
+    private Runnable stopWatcher;   // cuts the clip at its 寸止め point
 
     public AssetReadingPlayer(Context context) {
         this.context = context.getApplicationContext();
@@ -26,6 +27,11 @@ public final class AssetReadingPlayer implements ReadingPlayer {
 
     @Override
     public boolean play(String assetPath, Runnable onDone) {
+        return play(assetPath, -1, onDone);
+    }
+
+    @Override
+    public boolean play(String assetPath, long stopAtMs, Runnable onDone) {
         stop();
         pendingDone = onDone;
 
@@ -54,12 +60,38 @@ public final class AssetReadingPlayer implements ReadingPlayer {
             });
             mp.prepare();   // local file, so this is quick
             mp.start();
+            if (stopAtMs >= 0) watchForStop(mp, stopAtMs, onDone);
             return true;
         } catch (IOException | RuntimeException e) {
             Log.w(TAG, "Could not play " + assetPath, e);
             mainHandler.post(() -> finishClip(onDone));
             return false;
         }
+    }
+
+    /**
+     * Checks the real playback position (not wall-clock time, so start-up latency doesn't
+     * matter) and cuts the clip once it reaches stopAtMs. Checks more often as the cut nears.
+     */
+    private void watchForStop(MediaPlayer mp, long stopAtMs, Runnable onDone) {
+        stopWatcher = new Runnable() {
+            @Override
+            public void run() {
+                if (player != mp || pendingDone != onDone) return;
+                long left = stopAtMs - mp.getCurrentPosition();
+                if (left <= 0) {
+                    finishClip(onDone);
+                    return;
+                }
+                mainHandler.postDelayed(this, Math.max(1, Math.min(left, 20)));
+            }
+        };
+        stopWatcher.run();
+    }
+
+    @Override
+    public long getPositionMs() {
+        return player != null && pendingDone != null ? player.getCurrentPosition() : -1;
     }
 
     /** Runs onDone only if it still belongs to the current clip (not stopped or replaced). */
@@ -93,6 +125,10 @@ public final class AssetReadingPlayer implements ReadingPlayer {
     }
 
     private void releasePlayer() {
+        if (stopWatcher != null) {
+            mainHandler.removeCallbacks(stopWatcher);
+            stopWatcher = null;
+        }
         if (player != null) {
             player.release();
             player = null;

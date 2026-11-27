@@ -38,6 +38,10 @@ public final class Layout {
 
     public boolean contains(Fuda fuda) { return positions.containsKey(fuda); }
 
+    /** The 札 at a position, or null if it's empty. */
+    @Nullable
+    public Fuda getAt(Position position) { return occupied.get(position); }
+
     public Map<Fuda, Position> asMap() { return Collections.unmodifiableMap(positions); }
 
     public int size() { return positions.size(); }

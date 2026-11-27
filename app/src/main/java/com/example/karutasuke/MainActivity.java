@@ -11,7 +11,9 @@ import androidx.core.view.WindowInsetsCompat;
 
 import com.example.karutasuke.boundary.FudaPage;
 import com.example.karutasuke.boundary.KikiwakePage;
+import com.example.karutasuke.boundary.MemorizationTestPage;
 import com.example.karutasuke.boundary.NagashiPage;
+import com.example.karutasuke.boundary.SundomePage;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -32,5 +34,9 @@ public class MainActivity extends AppCompatActivity {
                 v -> startActivity(new Intent(this, KikiwakePage.class)));
         findViewById(R.id.open_nagashi_page).setOnClickListener(
                 v -> startActivity(new Intent(this, NagashiPage.class)));
+        findViewById(R.id.open_memorization_page).setOnClickListener(
+                v -> startActivity(new Intent(this, MemorizationTestPage.class)));
+        findViewById(R.id.open_sundome_page).setOnClickListener(
+                v -> startActivity(new Intent(this, SundomePage.class)));
     }
 }

@@ -37,6 +37,18 @@ public final class FieldLayoutGenerator {
         return layout;
     }
 
+    /** Lays out up to 25 札 in one 陣 only. */
+    public static Layout generateJin(List<Fuda> fuda, Jin jin, Random random) {
+        if (fuda.size() > Layout.MAX_PER_JIN) {
+            throw new IllegalArgumentException("At most " + Layout.MAX_PER_JIN + " 札 fit in one 陣");
+        }
+        List<Fuda> shuffled = new ArrayList<>(fuda);
+        Collections.shuffle(shuffled, random);
+        Layout layout = new Layout();
+        placeJin(layout, shuffled, jin, random);
+        return layout;
+    }
+
     private static void placeJin(Layout layout, List<Fuda> fuda, Jin jin, Random random) {
         Side[] sides = Side.values();
         int[][] used = new int[sides.length][Position.DAN_COUNT];   // 札 per side and 段 so far

@@ -34,6 +34,15 @@ class FudaAdapter extends RecyclerView.Adapter<FudaAdapter.Row> {
         this.listener = listener;
     }
 
+    interface OnFudaLongClickListener {
+        /** cardView is the card's view, e.g. to use as a drag shadow. */
+        void onFudaLongClick(Fuda fuda, View cardView);
+    }
+
+    @Nullable private OnFudaLongClickListener longClickListener;
+
+    void setOnFudaLongClickListener(@Nullable OnFudaLongClickListener l) { this.longClickListener = l; }
+
     /**
      * Shows which 札 are selected (SetEditorPage): selected cards are bright with a ✓, the rest faded.
      * The set is read live, so after changing it call refresh(fuda). null turns selection display off.
@@ -65,6 +74,12 @@ class FudaAdapter extends RecyclerView.Adapter<FudaAdapter.Row> {
         view.setOnClickListener(v -> {
             int position = row.getBindingAdapterPosition();
             if (position != RecyclerView.NO_POSITION) listener.onFudaClick(items.get(position));
+        });
+        view.setOnLongClickListener(v -> {
+            int position = row.getBindingAdapterPosition();
+            if (longClickListener == null || position == RecyclerView.NO_POSITION) return false;
+            longClickListener.onFudaLongClick(items.get(position), row.card);
+            return true;
         });
         return row;
     }

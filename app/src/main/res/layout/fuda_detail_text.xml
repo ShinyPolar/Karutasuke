@@ -93,4 +93,21 @@
             android:minLines="3" />
     </com.google.android.material.textfield.TextInputLayout>
 
+    <TextView
+        style="@style/FudaDetail.Label"
+        android:text="@string/sundome_editor_title" />
+
+    <TextView
+        android:id="@+id/detail_sundome_hint"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textAppearance="?attr/textAppearanceBodySmall"
+        android:textColor="?attr/colorOnSurfaceVariant" />
+
+    <LinearLayout
+        android:id="@+id/detail_sundome_rows"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical" />
+
 </LinearLayout>

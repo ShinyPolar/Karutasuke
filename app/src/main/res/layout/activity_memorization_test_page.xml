@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/memorization_page"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".boundary.MemorizationTestPage">
+
+    <!-- Setup step -->
+    <ScrollView
+        android:id="@+id/setup_panel"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="24dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/open_memorization_page"
+                android:textAppearance="?attr/textAppearanceHeadlineSmall" />
+
+            <TextView
+                style="@style/FudaDetail.Label"
+                android:text="@string/memo_mode" />
+
+            <RadioGroup
+                android:id="@+id/mode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:checkedButton="@+id/mode_enemy">
+
+                <RadioButton
+                    android:id="@+id/mode_enemy"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/memo_mode_enemy" />
+
+                <RadioButton
+                    android:id="@+id/mode_own"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/memo_mode_own" />
+
+                <RadioButton
+                    android:id="@+id/mode_both"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/memo_mode_both" />
+            </RadioGroup>
+
+            <TextView
+                style="@style/FudaDetail.Label"
+                android:text="@string/kikiwake_memorization" />
+
+            <Spinner
+                android:id="@+id/time_spinner"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp" />
+
+            <Button
+                android:id="@+id/start_button"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:text="@string/kikiwake_start" />
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Test: the field on the left, controls and the tray of unplaced 札 on the right -->
+    <LinearLayout
+        android:id="@+id/practice_panel"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/field_tatami"
+        android:baselineAligned="false"
+        android:orientation="horizontal"
+        android:visibility="gone">
+
+        <com.example.karutasuke.boundary.FieldView
+            android:id="@+id/field"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:padding="4dp" />
+
+        <LinearLayout
+            android:layout_width="200dp"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:padding="6dp">
+
+            <TextView
+                android:id="@+id/status"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAppearance="?attr/textAppearanceTitleSmall"
+                android:textColor="@color/fuda_ink"
+                tools:text="札を元の位置に戻す（残り25枚）" />
+
+            <Button
+                android:id="@+id/primary_button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                tools:text="@string/memo_check" />
+
+            <LinearLayout
+                android:id="@+id/review_buttons"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <Button
+                    android:id="@+id/retry_button"
+                    style="?attr/materialButtonOutlinedStyle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="4dp"
+                    android:layout_weight="1"
+                    android:text="@string/result_retry"
+                    android:textColor="@color/fuda_ink" />
+
+                <Button
+                    android:id="@+id/close_button"
+                    style="?attr/materialButtonOutlinedStyle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/result_close"
+                    android:textColor="@color/fuda_ink" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tray_hint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/memo_tray_hint"
+                android:textAppearance="?attr/textAppearanceBodySmall"
+                android:textColor="@color/fuda_ink" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/tray"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="4dp"
+                android:layout_weight="1"
+                tools:listitem="@layout/item_fuda" />
+        </LinearLayout>
+    </LinearLayout>
+
+</FrameLayout>

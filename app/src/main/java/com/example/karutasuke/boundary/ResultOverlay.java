@@ -43,7 +43,7 @@ final class ResultOverlay {
         StringBuilder msg = new StringBuilder();
         long seconds = result.getDuration() / 1000;
         msg.append(activity.getString(R.string.result_time, seconds / 60, seconds % 60)).append('\n');
-        if (result.getMode() == PracticeType.NAGASHI) {
+        if (result.getMode() == PracticeType.NAGASHI || result.getMode() == PracticeType.SUNDOME) {
             // 流し has no お手つき; just how many 札 went by.
             msg.append(activity.getString(R.string.result_nagashi_count, taken));
         } else {

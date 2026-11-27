@@ -26,6 +26,7 @@ public class FudaDetailPage extends AppCompatActivity {
     private Fuda fuda;
     private FudaNoteManager noteManager;
     private EditText noteInput;
+    private SundomeTimingEditor sundomeEditor;
 
     /** Use this to open the page, so callers don't need to know the extra's name. */
     public static Intent newIntent(Context context, int fudaNumber) {
@@ -69,16 +70,26 @@ public class FudaDetailPage extends AppCompatActivity {
             // On rotation Android restores what was typed, so only load the saved note the first time.
             noteInput.setText(noteManager.getNote(fuda));
         }
+
+        sundomeEditor = new SundomeTimingEditor(this, fuda,
+                findViewById(R.id.detail_sundome_rows), findViewById(R.id.detail_sundome_hint));
     }
 
     /** Saves automatically whenever the user leaves the screen (back, home, switching apps, rotating). */
     @Override
     protected void onPause() {
         super.onPause();
+        if (sundomeEditor != null) sundomeEditor.stop();
         if (fuda != null && noteInput != null) {
             Editable text = noteInput.getText();
             noteManager.saveNote(fuda, text == null ? "" : text.toString());
         }
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (sundomeEditor != null) sundomeEditor.release();
     }
 
     private void setText(int viewId, CharSequence text) {

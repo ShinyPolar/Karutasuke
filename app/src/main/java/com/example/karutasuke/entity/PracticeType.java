@@ -4,5 +4,6 @@ public enum PracticeType {
     NAGASHI,
     MEMORIZATION,
     KIKIWAKE,
-    TEICHI
+    TEICHI,
+    SUNDOME
 }

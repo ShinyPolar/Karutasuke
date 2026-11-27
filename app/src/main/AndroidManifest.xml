@@ -41,6 +41,14 @@
         android:name=".boundary.SetEditorPage"
         android:exported="false"
         android:label="@string/set_editor_title" />
+        <activity
+        android:name=".boundary.MemorizationTestPage"
+        android:exported="false"
+        android:screenOrientation="landscape" />
+        <activity
+        android:name=".boundary.SundomePage"
+        android:exported="false"
+        android:screenOrientation="landscape" />
 
 
     </application>
